@@ -28,47 +28,43 @@ var iCalendarData = "BEGIN:VCALENDAR" + /* ... */ + "END:VCALENDAR";
 var jcalData = ICAL.parse(iCalendarData);
 ```
 
-`jcalData` will now contain an object adhering to the [jCal format](http://tools.ietf.org/html/draft-ietf-jcardcal-jcal)
+`jcalData` will now contain an array describing the VCALENDAR component, adhering to the [jCal format](http://tools.ietf.org/html/draft-ietf-jcardcal-jcal). If `iCalendarData` contains more than one top level component (i.e multiple VCALENDAR components concatenated) then `ICAL.parse` will return an array of such components instead.
 
 # jCal Data
 At this stage you have access to the raw jCal data. You can already use this representation to read simple information on the events in your data, but at some stage you will need one of the higher layers to process the data more easily.
 
 Based on the above example, the jCal object will look like this:
 ```javascript
-["icalendar",
-  ["vcalendar",
-    [
-      ["calscale", {}, "text", "GREGORIAN"],
-      ["prodid", {}, "text", "-//Example Inc.//Example Calendar//EN"],
-      ["version", {}, "text", "2.0"]
-    ],
-    [
-      ["vevent",
-        [
-          ["dtstamp", {}, "date-time", "2008-02-05T19:12:24Z"],
-          ["dtstart", {}, "date", "2008-10-06"],
-          ["summary", {}, "text", "Planning meeting"],
-          ["uid", {}, "text", "4088E990AD89CB3DBB484909"]
-        ],
-        []
-      ]
+["vcalendar",
+  [
+    ["calscale", {}, "text", "GREGORIAN"],
+    ["prodid", {}, "text", "-//Example Inc.//Example Calendar//EN"],
+    ["version", {}, "text", "2.0"]
+  ],
+  [
+    ["vevent",
+      [
+        ["dtstamp", {}, "date-time", "2008-02-05T19:12:24Z"],
+        ["dtstart", {}, "date", "2008-10-06"],
+        ["summary", {}, "text", "Planning meeting"],
+        ["uid", {}, "text", "4088E990AD89CB3DBB484909"]
+      ],
+      []
     ]
   ]
 ]
 ```
-<small>Note: The outermost array is part of an older draft of the jCal specification, it will be removed in a later version. If you have trouble with this example, try assuming the `["vcalendar", ...]` array is the top level object.</small>
 
 # Component Model Layer
-This layer organizes the jCal data into components, subcomponents, properties, parameters and values. In the above example, vcalendar and vevent are considered components. `summary` is considered a property, the (currently empty) object inside the summary-array holds the paramters. The value is mapped to a rich object that contains methods to manipulate it, for example a date value.
+This layer organizes the jCal data into components, subcomponents, properties, parameters and values. In the above example, `vcalendar` and `vevent` are considered components. `summary` is considered a property, the (currently empty) object inside the summary-array holds the parameters. The value is mapped to a rich object that contains methods to manipulate it, for example a date value.
 
 This example retrieves the value of the summary property, using the `jcalData` from the above example:
 
 ```javascript
-var comp = new ICAL.Component(jcalData[1]);
+var comp = new ICAL.Component(jcalData);
 var vevent = comp.getFirstSubcomponent("vevent");
 var summary = vevent.getFirstPropertyValue("summary");
 ```
-<small>Note: As previously mentioned, the format of the jCal object will change. In this example the [1] will likely go away.</small>
 
 # Item Model Layer
 In this layer, common properties on the known subcomponents can be easily retrieved. This layer is not yet complete. If you would like to use more features here consider contributing to the ical.js code.
@@ -76,7 +72,7 @@ In this layer, common properties on the known subcomponents can be easily retrie
 This example achieves the same as in the previous example but using the Item Module Layer:
 
 ```javascript
-var comp = new ICAL.Component(jcalData[1]);
+var comp = new ICAL.Component(jcalData);
 var vevent = comp.getFirstSubcomponent("vevent");
 var event = new ICAL.Event(vevent);
 var summary = event.summary;
