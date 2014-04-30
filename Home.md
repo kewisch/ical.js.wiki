@@ -82,5 +82,5 @@ It may seem like more lines of code, but ICAL.Event has some other nice features
 # Further Documentation
 Currently, there is not much documentation (sorry!). You are going to have to look at the source files to figure out which methods are available. We are going to fix this using automated documentation generation in the future. In the meanwhile we hope the above examples will get you started. Here are some more interesting pages:
 
-[Parser Design Data](https://github.com/mozilla-comm/ical.js/wiki/Parser-Design-Data) - Information on how the ICAL.design data works
-[Running Tests](https://github.com/mozilla-comm/ical.js/wiki/Running-Tests) - Help on running the unit tests locally
+* [Parser Design Data](https://github.com/mozilla-comm/ical.js/wiki/Parser-Design-Data) - Information on how the ICAL.design data works
+* [Running Tests](https://github.com/mozilla-comm/ical.js/wiki/Running-Tests) - Help on running the unit tests locally
