@@ -2,6 +2,16 @@ Running tests is fairly easy. They can be run in the browser or in node.js. To m
 
 Unless you are testing performance regressions, I'd suggest skipping the performance tests, they take very long to run. If you are working on a part of the code that is performance sensitive (like the parser or recurrence expansion code) you should run these tests at least twice, once before you make changes to see how fast they are on your machine and once at the end to see if the numbers have changed.
 
+# Installing the prerequisites
+
+If you haven't already done this, you should execute `npm install` to make sure the test agent module is installed. On windows, I recently got an error like this:
+
+```
+Error: ENOENT, stat 'C:\Users\kewisch\AppData\Roaming\npm'
+```
+
+This seems to be an error with the node windows package. Simply creating that directory solved the issue for me. 
+
 # Running tests in the browser
 
 First of all, start the test server using `make test-server`. You will get the following output:
