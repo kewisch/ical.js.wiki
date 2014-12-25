@@ -1,8 +1,10 @@
 Running tests is fairly easy. They can be run in the browser or in node.js. To make sure ical.js works in both environments the tests should also be run in both environments, but you can be fairly certain it works if it passes in at least one environment.
 
+Unless you are testing performance regressions, I'd suggest skipping the performance tests, they take very long to run. If you are working on a part of the code that is performance sensitive (like the parser or recurrence expansion code) you should run these tests at least twice, once before you make changes to see how fast they are on your machine and once at the end to see if the numbers have changed.
+
 # Running tests in the browser
 
- First of all, start the test server using `make test-server`. You will get the following output:
+First of all, start the test server using `make test-server`. You will get the following output:
 
 ```shell
 $ make test-server
@@ -13,10 +15,9 @@ Listening on port: 8789
 Loading config file '/Users/kewisch/mozilla/github/ical.js/test-agent-server.js'
 ```
 
-
 Now point your browser to [http://localhost:8789/test-agent/](http://localhost:8789/test-agent/) to open the testing UI. If you are running windows and getting a blank screen at this point, it may be that the config file has not been correctly generated. End the server, run `make test-agent-config` and start it up again.
 
-In the top pane, select the tests to run using Ctrl+Click. Then you can execute the test. I'd suggest skipping the performance tests, they take very long to run.
+In the top pane, select the tests to run using Ctrl+Click. Then you can execute the test.
 
 As long as you have `make test-server` running, any time you save one of the files in lib/ or test/ the changed tests will run.
 
@@ -33,6 +34,10 @@ $ make test-node
 
   ...........................................................
 ```
+
+To skip the performance tests here, you need to temporarily edit the Makefile and remove the `test/performance/*_test.js` line from the target. Be sure to also remove the backslash on the line before so it knows where the command ends.
+
+If you would like a different test output, you can also add `--reporter $(REPORTER)` after `--uid tdd` in the Makefile, this will use the reporter defined at the top of the Makefile, which is currently the Spec reporter.
 
 # Writing new tests
 When writing new tests, just follow the style of the other tests. If you need help on the assertation commands, check the [chai documentation](http://chaijs.com/api/assert/).
