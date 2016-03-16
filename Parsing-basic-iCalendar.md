@@ -4,7 +4,7 @@ var jCalData = ICAL.parse(someICalData);
 var comp = new ICAL.Component(jCalData[1]);
 
 // Fetch the VEVENT part
-var vevent = comp.getFirstSubcomponent('vevent'),
+var vevent = comp.getFirstSubcomponent('vevent');
 var event = new ICAL.Event(vevent); 
 
 console.log(event.summary, event.uid, event.description);
