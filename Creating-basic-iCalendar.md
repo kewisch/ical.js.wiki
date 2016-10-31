@@ -15,22 +15,26 @@ Sub-components are created as needed and attached to the appropriate place in th
     var vevent = new ICAL.Component('vevent'),
         event = new ICAL.Event(vevent);
 
-    // Set some properties
+    // Set standard properties
     event.summary = 'foo bar';
     event.uid = 'abcdef...';
-    event.dtstamp = ICAL.Time.now(); // Can give it instances of appropriate types
+    event.startDate = jsical.Time.now();
+
+    // Set custom property
+    vevent.addPropertyWithValue('x-my-custom-property', 'custom');
 
     // Add the new component
     comp.addSubcomponent(vevent);
 
 Printing the full calendar now:
 
-    comp.toString()
+    comp.toString();
     // BEGIN:VCALENDAR
     // PRODID:-//iCal.js Wiki Example
     // BEGIN:VEVENT
     // SUMMARY:foo bar
     // UID:abcdef...
-    // DTSTAMP:20131126T110632Z
+    // DTSTART:20161031T122128
+    // X-MY-CUSTOM-PROPERTY:custom
     // END:VEVENT
     // END:VCALENDAR
