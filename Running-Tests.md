@@ -25,19 +25,9 @@ This seems to be an error with the node windows package. Simply creating that di
 
 # Running tests in the browser
 
-First of all, start the test server using `make test-server`. You will get the following output:
-
 ```shell
-$ grunt test-server
-Running "test-agent-config" task
-
-Running "run-test-server" task
->> HTTP Server running on port: 8789, serving: /Users/kewisch/mozilla/github/ical.js
+$ grunt test-browser
 ```
-
-Your browser will open at [http://localhost:8789/test-agent/](http://localhost:8789/test-agent/) with the testing UI. In the top pane, select the tests to run using Ctrl+Click. Then you can execute the test by clicking on the "execute" button.
-
-As long as you have `grunt test-server` running, any time you save one of the files in lib/ or test/ the changed tests will run.
 
 # Running tests in the command line via node
 If you prefer running all tests within your terminal, you can also run the tests via command line using node. To do so, run `grunt test-node`. You will get the following output:
@@ -63,14 +53,14 @@ You can run each of the test suites separately:
 grunt test-node:unit                                 # Run all unit tests
 grunt test-node:acceptance                           # Run all acceptance tests
 grunt test-node:performance                          # Run all performance tests
-grunt test-node:single --test test/period_test.js    # Run a single test (of any type)
+grunt test-node:single --test=test/period_test.js    # Run a single test (of any type)
 ```
 
 # Debugging Tests
 All tests can be debugged using node-inspector. To do so you need to have either Chrome or Opera installed, everything else is taken care of by grunt. Just add `--debug` as a parameter at the end of a call to `grunt test-node`. For example, run the following command:
 
 ```
-grunt test-node:single --test test/period_test.js --debug
+grunt test-node:single --test=test/period_test.js --debug
 ```
 
 If all goes well, Chrome will open and present the debugger UI stopped at an initial breakpoint. You can then set more breakpoints and continue execution. Sometimes when you already have Chrome open it will just open a blank window. If all else fails, you can visit [http://127.0.0.1:8080/debug?port=5858](http://127.0.0.1:8080/debug?port=5858) manually. Output should look like this:
