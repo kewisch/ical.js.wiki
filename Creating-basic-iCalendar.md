@@ -18,7 +18,7 @@ Sub-components are created as needed and attached to the appropriate place in th
     // Set standard properties
     event.summary = 'foo bar';
     event.uid = 'abcdef...';
-    event.startDate = jsical.Time.now();
+    event.startDate = ICAL.Time.now();
 
     // Set custom property
     vevent.addPropertyWithValue('x-my-custom-property', 'custom');
