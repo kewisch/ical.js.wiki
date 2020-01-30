@@ -28,12 +28,13 @@ var iCalendarData = "BEGIN:VCALENDAR" + /* ... */ + "END:VCALENDAR";
 var jcalData = ICAL.parse(iCalendarData);
 ```
 
-`jcalData` will now contain an array describing the VCALENDAR component, adhering to the [jCal format](http://tools.ietf.org/html/draft-ietf-jcardcal-jcal). If `iCalendarData` contains more than one top level component (i.e multiple VCALENDAR components concatenated) then `ICAL.parse` will return an array of such components instead.
+`jcalData` will now contain an array describing the `VCALENDAR` component, adhering to the [jCal format](http://tools.ietf.org/html/draft-ietf-jcardcal-jcal). If `iCalendarData` contains more than one top-level component (i.e multiple `VCALENDAR` components concatenated) then `ICAL.parse()` will return an array of such components instead.
 
 # jCal Data
 At this stage you have access to the raw jCal data. You can already use this representation to read simple information on the events in your data, but at some stage you will need one of the higher layers to process the data more easily.
 
-Based on the above example, the jCal object will look like this:
+Continuing the above example, the jCal object will look like this:
+
 ```javascript
 ["vcalendar",
   [
@@ -56,7 +57,9 @@ Based on the above example, the jCal object will look like this:
 ```
 
 # Component Model Layer
-This layer organizes the jCal data into components, subcomponents, properties, parameters and values. In the above example, `vcalendar` and `vevent` are considered components. `summary` is considered a property, the (currently empty) object inside the summary-array holds the parameters. The value is mapped to a rich object that contains methods to manipulate it, for example a date value.
+This layer organizes the jCal data into components, subcomponents, properties, parameters, and values. 
+
+In the above example, `vcalendar` and `vevent` are considered components. `summary` is considered a property, the (currently empty) object inside the summary-array holds the parameters. The value is mapped to a rich object that contains methods to manipulate it, for example a date value.
 
 This example retrieves the value of the summary property, using the `jcalData` from the above example:
 
@@ -67,7 +70,7 @@ var summary = vevent.getFirstPropertyValue("summary");
 ```
 
 # Item Model Layer
-In this layer, common properties on the known subcomponents can be easily retrieved. This layer is not yet complete. If you would like to use more features here consider contributing to the ical.js code.
+In this layer, common properties on the known subcomponents can be easily retrieved. This layer is not yet complete. (If you would like to use more features here, please consider contributing to the `ical.js` code!)
 
 This example achieves the same as in the previous example but using the Item Module Layer:
 
@@ -77,7 +80,8 @@ var vevent = comp.getFirstSubcomponent("vevent");
 var event = new ICAL.Event(vevent);
 var summary = event.summary;
 ```
-It may seem like more lines of code, but ICAL.Event has some other nice features that make it useful.
+
+It may seem like more lines of code, but `ICAL.Event` has some other nice features that make it useful.
 
 # Further Documentation
 Currently, there is not much documentation (sorry!). You are going to have to look at the source files to figure out which methods are available. We are going to fix this using automated documentation generation in the future. In the meanwhile we hope the above examples will get you started. Here are some more interesting pages:
