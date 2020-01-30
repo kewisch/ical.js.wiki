@@ -1,17 +1,23 @@
-Running tests is fairly easy. They can be run in the browser or via node.js. To make sure ical.js works in both environments the tests should be run in both environments, but you can be fairly certain it works if it passes in at least one environment.
+Running tests is fairly easy. They can be run in the browser or via Node.js. To ensure ical.js works in both environments the tests should be run in both environments, but you can be fairly certain it works if it passes in at least one environment.
 
 # Test Suites
-The **performance tests** make sure the important parts of the library remain fast. This is mostly the recurrence parser, which needs to be as fast as possible for smooth operation with many events. Running these tests usually takes a while. Three versions are compared:
+The **performance tests** make sure the important parts of the library remain fast. This is mostly the recurrence parser, which needs to be as fast as possible for smooth operation with many events. 
 
-* latest: The version in the current working directory, i.e. your current work.
-* previous: An old version of the parser, before some massive perf improvements.
-* upstream: The version of ical.js on the master branch (uses `git show master:build/ical.js`)
+Running these tests usually takes a while. 
 
-The **acceptance tests** check to see if the gathered real life examples of ics are accepted by the parser. If you come across ics data that is not understood by ICAL.js you should create an issue to include it as an acceptance test.
+Three versions are compared:
 
-The **unit tests** are most important and make sure there are no regressions in the ICAL.js code. These tests should ideally cover every line of code we have. When developing a patch you will usually be running these tests only.
+* **latest:** The version in the current working directory (i.e. your current work).
+* **previous:** An old version of the parser, before some massive performance improvements.
+* **upstream:** The version of ical.js on the master branch (uses `git show master:build/ical.js`)
 
-Unless you are testing performance regressions, I'd suggest skipping the performance tests, they take very long to run. If you are working on a part of the code that is performance sensitive (like the parser or recurrence expansion code) you should run these tests before sending a pull request. Be sure to compare the upstream numbers to the latest numbers to see if there have been any major changes in ops per second.
+The **acceptance tests** check to see if the gathered real life examples of ics are accepted by the parser. If you come across `.ics` data that is not understood by ICAL.js you should create an issue to include it as an acceptance test.
+
+The **unit tests** are most important, and ensure there are no regressions in the ICAL.js code. These tests should ideally cover every line of code we have. When developing a patch, you will usually be running these tests only.
+
+Unless you are testing performance regressions, I'd suggest skipping the performance tests; they take very long to run. 
+
+If you are working on a part of the code that is performance-sensitive (like the parser, or recurrence expansion code) you should run these tests before sending a pull request. Be sure to compare the upstream numbers to the latest numbers to see if there have been any major changes in ops per second.
 
 # Installing the prerequisites
 
@@ -57,13 +63,23 @@ grunt test-node:single --test=test/period_test.js    # Run a single test (of any
 ```
 
 # Debugging Tests
-All tests can be debugged using node-inspector. To do so you need to have either Chrome or Opera installed, everything else is taken care of by grunt. Just add `--debug` as a parameter at the end of a call to `grunt test-node`. For example, run the following command:
+All tests can be debugged using node-inspector. 
+
+To do so, you need to have either Chrome or Opera installed. Everything else is taken care of by grunt. Just add `--debug` as a parameter at the end of a call to `grunt test-node`. 
+
+For example, run the following command:
 
 ```
 grunt test-node:single --test=test/period_test.js --debug
 ```
 
-If all goes well, Chrome will open and present the debugger UI stopped at an initial breakpoint. You can then set more breakpoints and continue execution. Sometimes when you already have Chrome open it will just open a blank window. If all else fails, you can visit [http://127.0.0.1:8080/debug?port=5858](http://127.0.0.1:8080/debug?port=5858) manually. Output should look like this:
+If all goes well, Chrome will open and present the debugger UI stopped at an initial breakpoint. You can then set more breakpoints and continue execution. 
+
+Sometimes when Chrome is already open, it will just open a blank window. 
+
+If all else fails, you can visit [http://127.0.0.1:8080/debug?port=5858](http://127.0.0.1:8080/debug?port=5858) manually. 
+
+Output should look like this:
 
 ```
 Running "test-node:single" (test-node) task
@@ -112,4 +128,6 @@ You can then open `coverage/lcov-report/index.html` in your browser to view the 
 
 
 # Writing new tests
-When writing new tests, just follow the style of the other tests. If you need help on the assertions commands, check the [chai documentation](http://chaijs.com/api/assert/).
+When writing new tests, just follow the style of the other tests. 
+
+If you need help on the assertions commands, check the [Chai documentation](http://chaijs.com/api/assert/).
