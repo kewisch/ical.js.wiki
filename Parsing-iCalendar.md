@@ -1,3 +1,7 @@
+# Basic Parsing Example
+
+This example uses the component model layer to retrieve specific `VEVENT`s from a VCALENDAR component:
+
 ```javascript
 // Get the basic data out
 var jCalData = ICAL.parse(someICalData);
