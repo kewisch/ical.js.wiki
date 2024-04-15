@@ -1,13 +1,10 @@
+# Basic Components and Subcomponents
+
 Start off creating the basic data structure and set a property on that:
 
 ```javascript
 var comp = new ICAL.Component(['vcalendar', [], []]);
 comp.updatePropertyWithValue('prodid', '-//iCal.js Wiki Example');
-```
-
-You can get the resulting iCalendar by calling `comp.toString()` at any time:
-
-```javascript
 comp.toString();
 // BEGIN:VCALENDAR
 // PRODID:-//iCal.js Wiki Example
@@ -30,11 +27,8 @@ vevent.addPropertyWithValue('x-my-custom-property', 'custom');
 
 // Add the new component
 comp.addSubcomponent(vevent);
-```
 
-Printing the full calendar now:
-
-```javascript
+// Getting the full calendar now
 comp.toString();
 // BEGIN:VCALENDAR
 // PRODID:-//iCal.js Wiki Example
@@ -45,4 +39,17 @@ comp.toString();
 // X-MY-CUSTOM-PROPERTY:custom
 // END:VEVENT
 // END:VCALENDAR
+```
+
+# Multi-value properties
+Here is how to create a multi-value property like EXDATES:
+```javascript
+const times = [new ICAL.Time({year: 2020}), new ICAL.Time({year: 2021})];
+const vevent = new ICAL.Component('vevent');
+const exdate = new ICAL.Property('exdate');
+exdate.setValues(times);
+vevent.addProperty(exdate);
+
+exdate.toICALString();
+//EXDATE;VALUE=DATE:20200101,20210101
 ```
