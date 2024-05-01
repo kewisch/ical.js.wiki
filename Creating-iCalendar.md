@@ -41,6 +41,48 @@ comp.toString();
 // END:VCALENDAR
 ```
 
+# Creating iCalendar from jCal
+If you have a jCal object directly, you can stringify it to iCalendar:
+
+```javascript
+var jCal = 
+  ["vcalendar",
+    [
+      ["calscale", {}, "text", "GREGORIAN"],
+      ["prodid", {}, "text", "-//Example Inc.//Example Calendar//EN"],
+      ["version", {}, "text", "2.0"]
+    ],
+    [
+      ["vevent",
+        [
+          ["dtstamp", {}, "date-time", "2008-02-05T19:12:24Z"],
+          ["dtstart", {}, "date", "2008-10-06"],
+          ["summary", {}, "text", "Planning meeting"],
+          ["uid", {}, "text", "4088E990AD89CB3DBB484909"]
+        ],
+        []
+      ]
+    ]
+  ];
+
+ICAL.stringify(jCal);
+// BEGIN:VCALENDAR
+// CALSCALE:GREGORIAN
+// PRODID:-//Example Inc.//Example Calendar//EN
+// VERSION:2.0
+// BEGIN:VEVENT
+// DTSTAMP:20080205T191224Z
+// DTSTART;VALUE=DATE:20081006
+// SUMMARY:Planning meeting
+// UID:4088E990AD89CB3DBB484909
+// END:VEVENT
+// END:VCALENDAR
+```
+
+Many ICAL classes also have a `toJSON()` method that will generate jCal or a fragment of it.
+
+
+
 # Multi-value properties
 Here is how to create a multi-value property like EXDATES:
 ```javascript
