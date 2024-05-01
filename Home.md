@@ -84,7 +84,4 @@ var summary = event.summary;
 It may seem like more lines of code, but `ICAL.Event` has some other nice features that make it useful.
 
 # Further Documentation
-Currently, there is not much documentation (sorry!). You are going to have to look at the source files to figure out which methods are available. We are going to fix this using automated documentation generation in the future. In the meanwhile we hope the above examples will get you started. Here are some more interesting pages:
-
-* [Parser Design Data](https://github.com/mozilla-comm/ical.js/wiki/Parser-Design-Data) - Information on how the ICAL.design data works
-* [Running Tests](https://github.com/mozilla-comm/ical.js/wiki/Running-Tests) - Help on running the unit tests locally
+Please see the [API docs](https://kewisch.github.io/ical.js/api/) for more complete documentation. If you come across a common use case you think should be included in these wiki docs, please do file an issue.
