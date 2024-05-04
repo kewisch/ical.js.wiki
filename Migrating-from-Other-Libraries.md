@@ -1,7 +1,7 @@
 If you have previously been using other libraries, here are a few tips on how to change your code.
 
 #  Peter Braden's ical.js (formerly node-ical)
-This is https://github.com/peterbraden/ical.js . The library converts ICS into a custom object structure. Properties that appear more than once turn into arrays, properties that have parameters turn into objects with `params` and `val` members. The main object is keyed on the UID of the event.
+This is https://github.com/peterbraden/ical.js. The library converts ICS into a custom object structure. Properties that appear more than once turn into arrays, properties that have parameters turn into objects with `params` and `val` members. The main object is keyed on the UID of the event.
 
 * jCal, the format ICAL.js mainly uses, has a more predictable object structure, but is also sometimes less convenient for simple getters.
 * Instead of operating on jCal directly (what `ICAL.parse()` returns), use the component and property wrappers with their lookup methods (e.g. `new ICAL.Component(ICAL.parse(...))`).
